@@ -18,7 +18,7 @@ const hours = (weekdays, saturday, sunday = closed) => ({
 export const demoRestaurants = [
   {
     key: "rio-sonora",
-    name: "Río Sonora (Demo · Unaffiliated)",
+    name: "Río Sonora (Demo)",
     owner: ["Marisol", "Vega"],
     address: "279 E 300 S, Provo, UT 84606",
     phone: "(801) 691-1599",
@@ -36,7 +36,7 @@ export const demoRestaurants = [
   },
   {
     key: "lomitos",
-    name: "Lomito’s (Demo · Unaffiliated)",
+    name: "Lomito’s (Demo)",
     owner: ["Camila", "Rojas"],
     address: "180 Center Street, Orem, UT 84057",
     phone: "(801) 607-1602",
@@ -49,7 +49,7 @@ export const demoRestaurants = [
   },
   {
     key: "sushi-up",
-    name: "Sushi Up (Demo · Unaffiliated)",
+    name: "Sushi Up (Demo)",
     owner: ["Hana", "Mori"],
     address: "1166 W 800 N, Orem, UT 84057",
     phone: "(801) 607-2473",
