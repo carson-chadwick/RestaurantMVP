@@ -31,11 +31,7 @@ const baseSignupSchema = z
     path: ["confirmPassword"],
   });
 
-export const signupSchema = baseSignupSchema.safeExtend({
-  privacyAcknowledged: z.literal(true, {
-    error: "You must acknowledge the privacy notice to create an account.",
-  }),
-});
+export const signupSchema = baseSignupSchema;
 
 export const restaurantSignupSchema = baseSignupSchema.safeExtend({
   restaurantName: z
@@ -44,8 +40,6 @@ export const restaurantSignupSchema = baseSignupSchema.safeExtend({
     .min(2, "Restaurant name must be at least 2 characters.")
     .max(100, "Restaurant name must be 100 characters or fewer."),
 });
-
-export const employeeSignupSchema = baseSignupSchema;
 
 export type AuthFieldErrors = Partial<
   Record<
@@ -65,6 +59,6 @@ export type AuthActionState = {
   formError?: string;
   values?: Partial<
     Record<"firstName" | "lastName" | "restaurantName" | "email", string>
-  > & { privacyAcknowledged?: boolean };
+  >;
   clearFields?: ("password" | "confirmPassword")[];
 };

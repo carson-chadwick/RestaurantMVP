@@ -5,7 +5,7 @@ const accountTypes = [
     eyebrow: "For diners",
     title: "Customer",
     description:
-      "Discover restaurants, rate your recorded visits, and view your private guest reputation.",
+      "Discover neighborhood restaurants, share reviews, and earn points for every contribution.",
     href: "/signup/customer",
     action: "Create customer account",
   },
@@ -13,23 +13,15 @@ const accountTypes = [
     eyebrow: "For operators",
     title: "Restaurant owner",
     description:
-      "Create your restaurant profile, manage employees, and record customer visits.",
+      "Create a useful local listing and build recognition through customer reviews.",
     href: "/restaurant/signup",
     action: "Create owner account",
-  },
-  {
-    eyebrow: "For restaurant teams",
-    title: "Restaurant employee",
-    description:
-      "Create your staff account, then ask your restaurant owner to grant access.",
-    href: "/employee/signup",
-    action: "Create employee account",
   },
 ] as const;
 
 export function AccountTypeChooser() {
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2">
       {accountTypes.map((accountType) => (
         <article
           key={accountType.title}

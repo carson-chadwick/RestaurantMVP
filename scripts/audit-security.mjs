@@ -1,5 +1,4 @@
 import { existsSync, readFileSync } from "node:fs";
-
 import { createClient } from "@supabase/supabase-js";
 
 function parse(path) {
@@ -14,7 +13,6 @@ function parse(path) {
       }),
   );
 }
-
 const environment = {
   ...parse(".env.local"),
   ...parse(".env.demo.local"),
@@ -25,12 +23,10 @@ const key = environment.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const password = environment.DINING_PLUS_DEMO_PASSWORD;
 if (!url || !key || !password)
   throw new Error("Demo security configuration is missing.");
-
 const makeClient = () =>
   createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
-
 async function signedInClient(email) {
   const client = makeClient();
   const result = await client.auth.signInWithPassword({ email, password });
@@ -44,43 +40,53 @@ const publicRestaurants = await anonymous.rpc("list_public_restaurants", {
   result_limit: 12,
   result_offset: 0,
 });
-const anonymousPrivate = await anonymous.rpc("get_customer_rating_summary");
+const anonymousPoints = await anonymous.rpc("get_customer_contribution_count");
+const anonymousReviewsTable = await anonymous
+  .from("restaurant_reviews")
+  .select("id");
 
 const customer = await signedInClient("demo.customer.avery@example.com");
-const [ownProfile, visits, restaurantRatings, customerRatings, staffQueue] =
+const [ownProfile, directReviews, ownerProfiles, restaurants] =
   await Promise.all([
     customer.from("customer_profiles").select("user_id"),
-    customer.from("paid_visits").select("id"),
-    customer.from("restaurant_ratings").select("visit_id"),
-    customer.from("customer_ratings").select("visit_id"),
-    customer.rpc("list_staff_customer_rating_queue", {
-      result_limit: 20,
-      result_offset: 0,
-    }),
+    customer.from("restaurant_reviews").select("id"),
+    customer.from("owner_profiles").select("user_id"),
+    customer.from("restaurants").select("id"),
   ]);
 
-const employee = await signedInClient("demo.employee.cedar@example.com");
-const [customerProfiles, individualRatings, customerHistory] =
-  await Promise.all([
-    employee.from("customer_profiles").select("user_id"),
-    employee.from("customer_ratings").select("visit_id"),
-    employee.rpc("list_customer_rating_history"),
-  ]);
+const owner = await signedInClient("demo.owner.rio-sonora@example.com");
+const [
+  ownerProfile,
+  ownerRestaurant,
+  customerProfiles,
+  ownerDirectReviews,
+  ownerPoints,
+] = await Promise.all([
+  owner.from("owner_profiles").select("user_id"),
+  owner.from("restaurants").select("id"),
+  owner.from("customer_profiles").select("user_id"),
+  owner.from("restaurant_reviews").select("id"),
+  owner.rpc("get_customer_contribution_count"),
+]);
 
 const checks = {
-  anonymousPrivateDenied: Boolean(anonymousPrivate.error),
-  customerDirectCustomerRatingsHidden:
-    (customerRatings.data?.length ?? 0) === 0,
-  customerDirectRestaurantRatingsHidden:
-    (restaurantRatings.data?.length ?? 0) === 0,
-  customerDirectVisitsHidden: (visits.data?.length ?? 0) === 0,
+  anonymousPointsDenied: Boolean(anonymousPoints.error),
+  anonymousReviewTableHidden:
+    Boolean(anonymousReviewsTable.error) ||
+    (anonymousReviewsTable.data?.length ?? 0) === 0,
   customerOwnProfileOnly: ownProfile.data?.length === 1,
-  customerStaffRpcDenied: Boolean(staffQueue.error),
-  employeeCustomerHistoryDenied: Boolean(customerHistory.error),
-  employeeCustomerProfilesHidden: (customerProfiles.data?.length ?? 0) === 0,
-  employeeIndividualRatingsHidden: (individualRatings.data?.length ?? 0) === 0,
+  customerDirectReviewsHidden:
+    Boolean(directReviews.error) || (directReviews.data?.length ?? 0) === 0,
+  customerOwnerProfilesHidden: (ownerProfiles.data?.length ?? 0) === 0,
+  customerRestaurantsHidden: (restaurants.data?.length ?? 0) === 0,
+  ownerOwnProfileOnly: ownerProfile.data?.length === 1,
+  ownerOwnRestaurantOnly: ownerRestaurant.data?.length === 1,
+  ownerCustomerProfilesHidden: (customerProfiles.data?.length ?? 0) === 0,
+  ownerDirectReviewsHidden:
+    Boolean(ownerDirectReviews.error) ||
+    (ownerDirectReviews.data?.length ?? 0) === 0,
+  ownerPointsDenied: Boolean(ownerPoints.error),
   publicDemoRestaurants: publicRestaurants.data?.length === 3,
 };
-
 console.log(JSON.stringify(checks, null, 2));
 if (Object.values(checks).some((passed) => !passed)) process.exitCode = 1;

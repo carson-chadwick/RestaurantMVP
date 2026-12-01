@@ -20,7 +20,7 @@ export function RatingSummaryDisplay({
   const filledStars = averageRating === null ? 0 : Math.round(averageRating);
   const ratingLabel =
     averageRating === null
-      ? "No customer ratings yet"
+      ? "No customer reviews yet"
       : `Rated ${averageRating.toFixed(1)} out of 5`;
 
   return (

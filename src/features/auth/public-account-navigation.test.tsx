@@ -69,22 +69,19 @@ describe("PublicAccountNavigation", () => {
     expect(screen.queryByText(/create .* account/i)).not.toBeInTheDocument();
   });
 
-  it.each(["restaurant_owner", "restaurant_employee"])(
-    "shows the restaurant portal to an authenticated %s",
-    async () => {
-      getUser.mockResolvedValue({ data: { user: { id: "staff-id" } } });
-      getAccountDestination.mockResolvedValue("/restaurant");
+  it("shows the restaurant portal to an authenticated owner", async () => {
+    getUser.mockResolvedValue({ data: { user: { id: "owner-id" } } });
+    getAccountDestination.mockResolvedValue("/restaurant");
 
-      render(await PublicAccountNavigation({}));
+    render(await PublicAccountNavigation({}));
 
-      expect(
-        screen.getByRole("link", { name: "Restaurant portal" }),
-      ).toHaveAttribute("href", "/restaurant");
-      expect(
-        screen.getByRole("button", { name: "Sign out" }),
-      ).toBeInTheDocument();
-    },
-  );
+    expect(
+      screen.getByRole("link", { name: "Restaurant portal" }),
+    ).toHaveAttribute("href", "/restaurant");
+    expect(
+      screen.getByRole("button", { name: "Sign out" }),
+    ).toBeInTheDocument();
+  });
 
   it("offers sign out without an incorrect portal link when the role is missing", async () => {
     getUser.mockResolvedValue({ data: { user: { id: "unknown-id" } } });

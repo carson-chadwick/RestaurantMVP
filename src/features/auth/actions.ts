@@ -7,7 +7,6 @@ import { createClient } from "@/lib/supabase/server";
 import { getAccountDestination } from "./role";
 import type { AuthActionState } from "./validation";
 import {
-  employeeSignupSchema,
   loginSchema,
   restaurantSignupSchema,
   signupSchema,
@@ -24,7 +23,6 @@ function retainedSignupValues(formData: FormData) {
     lastName: formValue(formData, "lastName"),
     restaurantName: formValue(formData, "restaurantName"),
     email: formValue(formData, "email"),
-    privacyAcknowledged: formData.get("privacyAcknowledged") === "on",
   };
 }
 
@@ -52,7 +50,6 @@ export async function signup(
     email: formValue(formData, "email"),
     password: formValue(formData, "password"),
     confirmPassword: formValue(formData, "confirmPassword"),
-    privacyAcknowledged: formData.get("privacyAcknowledged") === "on",
   });
 
   if (!result.success) {
@@ -68,7 +65,6 @@ export async function signup(
         account_type: "customer",
         first_name: result.data.firstName,
         last_name: result.data.lastName,
-        identity_disclosure_acknowledged: true,
       },
     },
   });
@@ -119,46 +115,6 @@ export async function restaurantSignup(
     return {
       formError:
         "We couldn't create your restaurant account. No account was created by this attempt, so you can correct your information and retry with the same email, or sign in if you already have an account.",
-      values: retainedSignupValues(formData),
-    };
-  }
-
-  redirect("/restaurant");
-}
-
-export async function employeeSignup(
-  _previousState: AuthActionState,
-  formData: FormData,
-): Promise<AuthActionState> {
-  const result = employeeSignupSchema.safeParse({
-    firstName: formValue(formData, "firstName"),
-    lastName: formValue(formData, "lastName"),
-    email: formValue(formData, "email"),
-    password: formValue(formData, "password"),
-    confirmPassword: formValue(formData, "confirmPassword"),
-  });
-
-  if (!result.success) {
-    return signupValidationError(formData, result.error.flatten().fieldErrors);
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
-    email: result.data.email,
-    password: result.data.password,
-    options: {
-      data: {
-        account_type: "restaurant_employee",
-        first_name: result.data.firstName,
-        last_name: result.data.lastName,
-      },
-    },
-  });
-
-  if (error) {
-    return {
-      formError:
-        "We couldn't create your employee account. No account was created by this attempt, so you can correct your information and retry with the same email, or sign in if you already have an account.",
       values: retainedSignupValues(formData),
     };
   }

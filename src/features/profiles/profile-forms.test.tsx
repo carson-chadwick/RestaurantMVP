@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./actions", () => ({
   updateCustomerProfile: vi.fn(),
-  updateStaffProfile: vi.fn(),
+  updateOwnerProfile: vi.fn(),
 }));
 
 import { PersonalProfileForm } from "./profile-forms";

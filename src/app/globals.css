@@ -1,17 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbf9f4;
+  --background: #fffaf0;
   --surface: #ffffff;
-  --surface-subtle: #f4f0e8;
+  --surface-subtle: #f6f0df;
   --ink: #1d1b18;
   --ink-soft: #58554f;
   --ink-muted: #837f77;
-  --night: #191613;
-  --cognac: #a94f24;
-  --cognac-bright: #d17842;
-  --cognac-soft: #f7e9de;
-  --line: #e8e3d8;
+  --night: #184a45;
+  --leaf: #176b5b;
+  --leaf-soft: #e3f1e8;
+  --sun: #e2852e;
+  --sun-soft: #ffe2a9;
+  --cream: #fff8e8;
+  --cognac: var(--leaf);
+  --cognac-bright: var(--sun);
+  --cognac-soft: var(--leaf-soft);
+  --line: #e4dcc9;
   --foreground: var(--ink);
 }
 
@@ -44,8 +49,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 600;
+  font-family: var(--font-serif), Arial, sans-serif;
+  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.018em;
 }
@@ -58,7 +63,7 @@ select {
 }
 
 ::selection {
-  background: #e9b993;
+  background: var(--sun-soft);
   color: var(--night);
 }
 
@@ -93,7 +98,7 @@ select {
   border: 1px solid var(--line);
   border-radius: 1.125rem;
   background: var(--surface);
-  box-shadow: 0 18px 50px -38px rgba(39, 25, 15, 0.45);
+  box-shadow: 0 16px 36px -30px rgba(23, 107, 91, 0.6);
 }
 
 .ui-card-dark {
@@ -129,6 +134,20 @@ select {
   background: var(--cognac);
   color: #fff;
   box-shadow: 0 8px 20px -12px rgba(169, 79, 36, 0.8);
+}
+
+.ui-button-sun {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sun-soft);
+  border-radius: 0.65rem;
+  background: var(--sun-soft);
+  padding: 0.68rem 1.15rem;
+  color: var(--leaf);
+  font-size: 0.875rem;
+  font-weight: 800;
 }
 
 .ui-button-primary:hover {

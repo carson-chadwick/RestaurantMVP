@@ -85,43 +85,14 @@ export function SignupForm() {
         value={confirmPassword}
         onChange={(event) => setConfirmPassword(event.target.value)}
       />
-      <div>
-        <label className="flex items-start gap-3 text-sm leading-6 text-[var(--ink-soft)]">
-          <input
-            key={`privacy-${state.values?.privacyAcknowledged ?? false}`}
-            name="privacyAcknowledged"
-            type="checkbox"
-            required
-            defaultChecked={state.values?.privacyAcknowledged}
-            aria-invalid={Boolean(state.fieldErrors?.privacyAcknowledged)}
-            className="mt-1 h-5 w-5 accent-[var(--cognac)]"
-          />
-          <span>
-            I acknowledge that authorized restaurant staff may use my name and
-            email to identify me and record visits, and may rate me after I rate
-            their restaurant for an eligible visit.
-          </span>
-        </label>
-        {state.fieldErrors?.privacyAcknowledged?.[0] ? (
-          <p className="mt-2 text-sm text-red-700">
-            {state.fieldErrors.privacyAcknowledged[0]}
-          </p>
-        ) : null}
-      </div>
       <SubmitButton
         idleLabel="Create account"
         pending={pending}
         pendingLabel="Creating account…"
       />
       <p className="text-center text-xs text-stone-500">
-        Read our{" "}
-        <Link
-          href="/privacy"
-          className="font-semibold text-[var(--cognac)] hover:underline"
-        >
-          privacy policy
-        </Link>
-        .
+        By creating an account, you can publish one anonymous review per
+        restaurant.
       </p>
       <p className="text-center text-sm text-stone-600">
         <Link

@@ -137,7 +137,7 @@ function DirectoryShell({
             Find a restaurant
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--ink-soft)]">
-            Browse restaurant profiles and customer rating summaries.
+            Browse practical local listings and anonymous customer reviews.
           </p>
           <div className="mt-8">{children}</div>
         </section>

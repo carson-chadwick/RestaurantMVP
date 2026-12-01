@@ -31,11 +31,11 @@ test("unauthenticated users are redirected from customer Activity", async ({
 
 test("customer can sign in and open Activity", async ({ page }) => {
   await signInAsCustomer(page);
-  await page.getByRole("link", { name: /^Activity/ }).click();
+  await page.getByRole("link", { name: "My reviews" }).click();
 
   await expect(page).toHaveURL(/\/customer\/activity$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Reviews and progress." }),
+    page.getByRole("heading", { level: 1, name: "Reviews and points" }),
   ).toBeVisible();
 });
 

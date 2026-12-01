@@ -3,9 +3,8 @@ import Link from "next/link";
 import { logout } from "@/features/auth/actions";
 
 export function CustomerNavigation({
-  pendingCount,
   points,
-}: Readonly<{ pendingCount: number; points: number | null }>) {
+}: Readonly<{ points: number | null }>) {
   return (
     <nav
       aria-label="Customer navigation"
@@ -15,7 +14,7 @@ export function CustomerNavigation({
         Restaurants
       </Link>
       <Link href="/customer/activity" className="ui-button-inverse">
-        Activity{pendingCount > 0 ? ` (${pendingCount})` : ""}
+        My reviews
       </Link>
       <span
         className="inline-flex min-h-11 items-center rounded-full border border-[#d17842]/60 bg-[#d17842]/15 px-4 text-sm font-bold text-[#f3bd91]"

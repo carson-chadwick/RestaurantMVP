@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import {
   requireCustomer,
-  requireRestaurantStaff,
+  requireRestaurantOwner,
 } from "@/features/auth/guards";
 
 import type { ProfileActionState } from "./validation";
@@ -44,7 +44,7 @@ export async function updateCustomerProfile(
   return { success: "Profile updated." };
 }
 
-export async function updateStaffProfile(
+export async function updateOwnerProfile(
   _previousState: ProfileActionState,
   formData: FormData,
 ): Promise<ProfileActionState> {
@@ -57,9 +57,9 @@ export async function updateStaffProfile(
     return { fieldErrors: result.error.flatten().fieldErrors };
   }
 
-  const { supabase, user } = await requireRestaurantStaff();
+  const { supabase, user } = await requireRestaurantOwner();
   const { error } = await supabase
-    .from("staff_profiles")
+    .from("owner_profiles")
     .update({
       first_name: result.data.firstName,
       last_name: result.data.lastName,

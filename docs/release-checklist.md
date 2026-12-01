@@ -1,50 +1,24 @@
 # MVP Release Checklist
 
-Use the persistent fictional demo accounts documented in `README.md`. Keep the
-shared password in `.env.demo.local`; never paste it into documentation, source
-control, screenshots, or issue trackers.
-
 ## Automated gates
 
-- Confirm `git status` contains only the intended release changes.
+- Review the destructive pivot migration and confirm the linked project target.
+- Confirm the CLI and runtime environment both target production project `glubzzxjdljwbzpoytlm`; the paused staging project must remain untouched.
+- Create a recoverable production backup outside the repository.
 - Run `npm run db:migrations`, `npm run db:lint`, and `npm run db:push:dry-run`.
-- Run `npm run demo:seed` twice; the second run must finish without adding a
-  duplicate satisfied scenario.
-- Run anonymous/private-access probes and `npm run ci`.
-- Run `git diff --check`.
+- Run formatting, lint, type checking, remaining tests, build, audit, and `git diff --check`.
+- After the migration is applied, run `npm run demo:seed` twice and confirm the second run creates zero reviews.
 
-## Public and customer flow
+## Smoke pass
 
-- At 375px, tablet, and desktop widths, open `/`, `/privacy`, `/restaurants`,
-  and a demo restaurant profile. Confirm no horizontal overflow and complete
-  keyboard focus visibility.
-- Search the directory, use pagination when available, and verify restaurant
-  details, hours, live rating averages, counts, empty states, and retry links.
-- Sign in as a demo customer. Confirm cross-role `/restaurant` navigation
-  returns to `/customer` without ending the session.
-- Verify profile editing, pending restaurant-rating visits, recent restaurant
-  ratings, the private customer aggregate, and received-rating history.
-- Submit one prepared rating and verify the public restaurant aggregate updates.
-- Sign out and confirm protected routes return to login.
-
-## Restaurant and employee flow
-
-- Sign in as a demo owner. Verify restaurant profile editing, employee listing,
-  customer browsing/search, customer aggregates, recent visits, and queues.
-- Sign in as an assigned demo employee. Verify the restaurant is read-only,
-  visit creation works, and an eligible customer rating can be submitted.
-- Verify staff never see individual customer-rating values and never see the
-  customer's restaurant-rating value in recent visits.
-- Verify an unassigned employee sees the waiting state and cannot load visit
-  tools. Verify cross-role `/customer` navigation returns staff to `/restaurant`.
-- Check browser console and Vercel runtime logs for unexpected errors.
+- Verify `/`, `/privacy`, `/restaurants`, and restaurant profiles at mobile, tablet, and desktop widths.
+- Confirm anonymous visitors can browse but cannot review.
+- Confirm a customer can sign up, create one review, see 10 points, edit without gaining points, and delete to remove the points.
+- Confirm a second review for the same restaurant is rejected.
+- Confirm an owner can sign up, edit only their restaurant, view its public listing, and never see reviewer identities.
+- Confirm deleted employee and visit routes return not found.
+- Check runtime logs and the browser console for unexpected errors.
 
 ## Deployment
 
-- The user commits and pushes the release candidate to `main` after all local
-  gates pass.
-- Confirm the Vercel deployment for that commit is healthy.
-- Repeat the public checks and critical authenticated flows at
-  `https://dining-plus.vercel.app`.
-- Only then mark all Phase 6 roadmap items complete and record the MVP as ready
-  for initial users.
+Apply the reviewed migration directly to production, seed it, and push `main` immediately afterward. Verify the Vercel deployment at `https://dining-plus.vercel.app`, repeat the critical smoke paths, and then mark Phase 8 complete.

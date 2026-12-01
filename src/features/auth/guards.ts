@@ -54,10 +54,6 @@ export async function requireCustomer() {
   return requireAccountRole(["customer"]);
 }
 
-export async function requireRestaurantStaff() {
-  return requireAccountRole(["restaurant_owner", "restaurant_employee"]);
-}
-
 export async function requireRestaurantOwner() {
   return requireAccountRole(["restaurant_owner"]);
 }

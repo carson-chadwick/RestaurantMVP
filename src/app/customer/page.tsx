@@ -11,15 +11,15 @@ import {
 } from "@/features/restaurants/public-data";
 
 type CustomerHomeProps = {
-  searchParams?: Promise<{
+  searchParams: Promise<{
     q?: string | string[];
     page?: string | string[];
   }>;
 };
 
 export default async function CustomerPage({
-  searchParams = Promise.resolve({}),
-}: Readonly<CustomerHomeProps> = {}) {
+  searchParams,
+}: Readonly<CustomerHomeProps>) {
   const parameters = await searchParams;
   const search = normalizeRestaurantSearch(parameters.q);
   const page = normalizeRestaurantPage(parameters.page);
@@ -33,11 +33,11 @@ export default async function CustomerPage({
         <section className="py-14 sm:py-20">
           <p className="ui-eyebrow">Customer home</p>
           <h1 className="mt-4 text-5xl text-[var(--ink)] sm:text-6xl">
-            Find your next table.
+            Find a neighborhood favorite.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--ink-soft)]">
-            Explore restaurants, compare ratings, and read experiences from
-            other customers.
+            Discover independent restaurants, share what you loved, and earn
+            points for helping good local food get noticed.
           </p>
           <form
             action="/customer"

@@ -3,11 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LoginForm } from "./login-form";
 import { SignupForm } from "./signup-form";
-import { StaffSignupForm } from "./staff-signup-form";
+import { RestaurantSignupForm } from "./staff-signup-form";
 
 vi.mock("./actions", () => ({
   login: vi.fn(),
-  employeeSignup: vi.fn(),
   restaurantSignup: vi.fn(),
   signup: vi.fn(),
 }));
@@ -43,12 +42,6 @@ describe("customer auth forms", () => {
     expect(screen.getByText(/at least 6 characters/i)).toBeInTheDocument();
     expect(screen.getByText(/email is your sign-in ID/i)).toBeInTheDocument();
     expect(
-      screen.getByLabelText(/authorized restaurant staff may use my name/i),
-    ).toBeRequired();
-    expect(
-      screen.getByRole("link", { name: "privacy policy" }),
-    ).toHaveAttribute("href", "/privacy");
-    expect(
       screen.getByRole("button", { name: "Create account" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
@@ -60,8 +53,8 @@ describe("customer auth forms", () => {
     ).toHaveAttribute("href", "/signup");
   });
 
-  it("collects a restaurant name only for owner signup", () => {
-    const { unmount } = render(<StaffSignupForm accountType="owner" />);
+  it("collects a restaurant name for owner signup", () => {
+    render(<RestaurantSignupForm />);
 
     expect(screen.getByLabelText("Restaurant name")).toBeRequired();
     expect(
@@ -70,13 +63,5 @@ describe("customer auth forms", () => {
     expect(
       screen.getByRole("link", { name: "Choose another account type" }),
     ).toHaveAttribute("href", "/signup");
-
-    unmount();
-    render(<StaffSignupForm accountType="employee" />);
-
-    expect(screen.queryByLabelText("Restaurant name")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Create employee account" }),
-    ).toBeInTheDocument();
   });
 });

@@ -30,7 +30,7 @@ describe("restaurant discovery components", () => {
     ).toHaveAttribute("href", `/restaurants/${restaurant.id}`);
     expect(screen.getByText(restaurant.address!)).toBeInTheDocument();
     expect(
-      screen.getByLabelText("No customer ratings yet"),
+      screen.getByLabelText("No customer reviews yet"),
     ).toBeInTheDocument();
     expect(screen.getByText("0 ratings")).toBeInTheDocument();
   });

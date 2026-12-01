@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 
 import { DarkHeader } from "@/components/dark-header";
 import { PublicAccountNavigation } from "@/features/auth/public-account-navigation";
+import { RestaurantReviewForm } from "@/features/reviews/components";
+import { loadRestaurantReviewContext } from "@/features/reviews/data";
 import { RestaurantDetails } from "@/features/restaurants/profile-components";
 import {
   getPublicRestaurant,
@@ -34,10 +36,12 @@ export default async function PublicRestaurantPage({
 
   let restaurant;
   let reviewResult;
+  let customerContext;
   try {
-    [restaurant, reviewResult] = await Promise.all([
+    [restaurant, reviewResult, customerContext] = await Promise.all([
       getPublicRestaurant(restaurantId),
       listPublicRestaurantReviews(restaurantId, reviewPage),
+      loadRestaurantReviewContext(restaurantId),
     ]);
   } catch {
     return (
@@ -67,6 +71,27 @@ export default async function PublicRestaurantPage({
         <div className="mt-8">
           <RestaurantDetails profile={restaurant} />
         </div>
+        <section className="mt-10 rounded-3xl bg-[var(--leaf-soft)] p-6 sm:p-8">
+          <p className="ui-eyebrow">Support a local restaurant</p>
+          <h2 className="mt-3 text-3xl text-[var(--ink)]">
+            {customerContext.isCustomer
+              ? customerContext.review
+                ? "Update your review"
+                : "Share your experience"
+              : "Your review helps local diners discover this place"}
+          </h2>
+          {customerContext.isCustomer ? (
+            <RestaurantReviewForm
+              restaurantId={restaurantId}
+              review={customerContext.review}
+            />
+          ) : (
+            <p className="mt-3 text-[var(--ink-soft)]">
+              Sign in with a customer account to leave one anonymous review and
+              earn 10 points.
+            </p>
+          )}
+        </section>
         <section
           id="reviews"
           className="mt-12 border-t border-[var(--line)] pt-10"
@@ -74,8 +99,8 @@ export default async function PublicRestaurantPage({
           <p className="ui-eyebrow">Customer experiences</p>
           <h2 className="mt-3 text-3xl text-[var(--ink)]">Reviews</h2>
           <p className="mt-3 text-sm text-stone-500">
-            Reviews are tied to restaurant-added visits. Customer identities are
-            not shown publicly.
+            Reviews are anonymous. Each customer can contribute once per
+            restaurant.
           </p>
           <div className="mt-6">
             <PublicReviewList reviews={reviewResult.reviews} />

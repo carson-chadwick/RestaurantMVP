@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 
-import { updateCustomerProfile, updateStaffProfile } from "./actions";
+import { updateCustomerProfile, updateOwnerProfile } from "./actions";
 import type { ProfileActionState } from "./validation";
 
 const initialState: ProfileActionState = {};
@@ -30,13 +30,13 @@ export function PersonalProfileForm({
   firstName,
   lastName,
 }: Readonly<{
-  accountType: "customer" | "staff";
+  accountType: "customer" | "owner";
   email: string;
   firstName: string;
   lastName: string;
 }>) {
   const action =
-    accountType === "customer" ? updateCustomerProfile : updateStaffProfile;
+    accountType === "customer" ? updateCustomerProfile : updateOwnerProfile;
   const [state, formAction, pending] = useActionState(action, initialState);
 
   return (

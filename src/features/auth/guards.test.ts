@@ -11,15 +11,9 @@ const { createClient, redirect, signOut } = vi.hoisted(() => ({
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
 vi.mock("next/navigation", () => ({ redirect }));
 
-import {
-  requireCustomer,
-  requireRestaurantOwner,
-  requireRestaurantStaff,
-} from "./guards";
+import { requireCustomer, requireRestaurantOwner } from "./guards";
 
-function clientFor(
-  role?: "customer" | "restaurant_owner" | "restaurant_employee",
-) {
+function clientFor(role?: "customer" | "restaurant_owner") {
   const single = vi.fn().mockResolvedValue({
     data: role ? { role } : null,
     error: role ? null : new Error("Missing role"),
@@ -62,25 +56,20 @@ describe("trusted account guards", () => {
   });
 
   it("redirects valid cross-role sessions to their own portal", async () => {
-    createClient.mockResolvedValue(clientFor("restaurant_employee"));
+    createClient.mockResolvedValue(clientFor("restaurant_owner"));
     await expect(requireCustomer()).rejects.toThrow("redirect:/restaurant");
 
     createClient.mockResolvedValue(clientFor("customer"));
-    await expect(requireRestaurantStaff()).rejects.toThrow(
+    await expect(requireRestaurantOwner()).rejects.toThrow(
       "redirect:/customer",
     );
   });
 
-  it("allows both staff roles but keeps owner-only access exclusive", async () => {
-    createClient.mockResolvedValue(clientFor("restaurant_employee"));
-    await expect(requireRestaurantStaff()).resolves.toMatchObject({
-      role: "restaurant_employee",
+  it("allows restaurant owners into their portal", async () => {
+    createClient.mockResolvedValue(clientFor("restaurant_owner"));
+    await expect(requireRestaurantOwner()).resolves.toMatchObject({
+      role: "restaurant_owner",
     });
-
-    createClient.mockResolvedValue(clientFor("restaurant_employee"));
-    await expect(requireRestaurantOwner()).rejects.toThrow(
-      "redirect:/restaurant",
-    );
   });
 
   it("clears sessions with missing trusted role data", async () => {

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/font/google", () => ({
-  Cormorant_Garamond: () => ({ variable: "font-serif" }),
+  Nunito_Sans: () => ({ variable: "font-serif" }),
   Plus_Jakarta_Sans: () => ({ variable: "font-sans" }),
 }));
 

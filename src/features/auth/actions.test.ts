@@ -20,13 +20,7 @@ vi.mock("@/lib/supabase/server", () => ({ createClient }));
 vi.mock("next/navigation", () => ({ redirect }));
 vi.mock("./role", () => ({ getAccountDestination }));
 
-import {
-  employeeSignup,
-  login,
-  logout,
-  restaurantSignup,
-  signup,
-} from "./actions";
+import { login, logout, restaurantSignup, signup } from "./actions";
 
 function formData(values: Record<string, string>) {
   const data = new FormData();
@@ -54,7 +48,6 @@ describe("customer auth actions", () => {
         email: " ADA@EXAMPLE.COM ",
         password: "secret",
         confirmPassword: "secret",
-        privacyAcknowledged: "on",
       }),
     );
 
@@ -65,7 +58,6 @@ describe("customer auth actions", () => {
         data: {
           account_type: "customer",
           first_name: "Ada",
-          identity_disclosure_acknowledged: true,
           last_name: "Lovelace",
         },
       },
@@ -100,7 +92,6 @@ describe("customer auth actions", () => {
         email: "ada@example.com",
         password: "secret",
         confirmPassword: "secret",
-        privacyAcknowledged: "on",
       }),
     );
 
@@ -142,34 +133,6 @@ describe("customer auth actions", () => {
     expect(redirect).toHaveBeenCalledWith("/restaurant");
   });
 
-  it("creates an unassigned employee account", async () => {
-    signUp.mockResolvedValue({ error: null });
-
-    await employeeSignup(
-      {},
-      formData({
-        firstName: "Alex",
-        lastName: "Server",
-        email: "employee@example.com",
-        password: "secret",
-        confirmPassword: "secret",
-      }),
-    );
-
-    expect(signUp).toHaveBeenCalledWith({
-      email: "employee@example.com",
-      password: "secret",
-      options: {
-        data: {
-          account_type: "restaurant_employee",
-          first_name: "Alex",
-          last_name: "Server",
-        },
-      },
-    });
-    expect(redirect).toHaveBeenCalledWith("/restaurant");
-  });
-
   it("signs in with normalized credentials", async () => {
     signInWithPassword.mockResolvedValue({
       data: { user: { id: "customer-id" } },
@@ -188,7 +151,7 @@ describe("customer auth actions", () => {
     expect(redirect).toHaveBeenCalledWith("/customer");
   });
 
-  it("redirects restaurant staff based on their trusted role", async () => {
+  it("redirects restaurant owners based on their trusted role", async () => {
     signInWithPassword.mockResolvedValue({
       data: { user: { id: "owner-id" } },
       error: null,

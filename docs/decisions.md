@@ -11,6 +11,21 @@ For each significant decision, record:
 * **Alternatives considered**
 * **Consequences**, when relevant
 
+## 2026-11-30 — Production-only database workflow
+
+* **Decision:** Retire routine staging promotion, deploy only from `main`, and apply reviewed migrations directly to the active `MVP` Supabase project. Keep `MVP_Staging` paused without modifying or deleting it.
+* **Context:** The staging project is no longer needed for the current release process, and the small-business pivot intentionally resets production data.
+* **Rationale:** A single explicit target reduces environment drift for this pre-launch MVP while preserving the paused project as a fallback.
+* **Consequences:** Local database and Auth operations affect production. Every migration requires target verification, backup, dry-run review, and immediate post-cutover smoke testing.
+
+## 2026-11-30 — Independent-restaurant discovery pivot
+
+* **Decision:** Replace the two-sided visit model with direct anonymous restaurant reviews, retain ten derived points per active review, limit accounts to customers and restaurant owners, and reposition Dining+ for independent local restaurants.
+* **Context:** User feedback favored a simpler way for small businesses to gain visibility, especially when they lack a dedicated website. Coupons remain an intended direction but are not validated for this iteration.
+* **Rationale:** Direct reviews remove customer-identity disclosure and staff workflow friction while keeping discovery, public reputation, and lightweight customer motivation.
+* **Alternatives considered:** Retaining staff-recorded visits, QR verification, employee redemption roles, and implementing cross-restaurant coupons immediately.
+* **Consequences:** The pivot intentionally resets all accounts and application data. Employees, visits, and customer ratings are removed. One customer may review each restaurant once; edits add no points and deletion removes the points. Coupon balances and redemption are deferred.
+
 ## 2026-10-30 — Two-sided positioning and visible customer engagement
 
 * **Decision:** Lead the public experience with Dining+'s two-sided restaurant reputation value, keep customer discovery and rewards as supporting benefits, present rating choices as accessible stars, show derived points throughout the customer portal, and celebrate newly submitted customer reviews.

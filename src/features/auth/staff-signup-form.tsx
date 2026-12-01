@@ -3,18 +3,17 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 
-import { employeeSignup, restaurantSignup } from "./actions";
+import { restaurantSignup } from "./actions";
 import { Field, SubmitButton } from "./form-controls";
 import type { AuthActionState } from "./validation";
 
 const initialState: AuthActionState = {};
 
-export function StaffSignupForm({
-  accountType,
-}: Readonly<{ accountType: "owner" | "employee" }>) {
-  const action = accountType === "owner" ? restaurantSignup : employeeSignup;
-  const [state, formAction, pending] = useActionState(action, initialState);
-  const isOwner = accountType === "owner";
+export function RestaurantSignupForm() {
+  const [state, formAction, pending] = useActionState(
+    restaurantSignup,
+    initialState,
+  );
   const formRef = useRef<HTMLFormElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmPasswordRef = useRef<HTMLInputElement>(null);
@@ -58,16 +57,14 @@ export function StaffSignupForm({
           defaultValue={state.values?.lastName}
         />
       </div>
-      {isOwner ? (
-        <Field
-          key={`restaurantName-${state.values?.restaurantName ?? ""}`}
-          label="Restaurant name"
-          name="restaurantName"
-          autoComplete="organization"
-          error={state.fieldErrors?.restaurantName?.[0]}
-          defaultValue={state.values?.restaurantName}
-        />
-      ) : null}
+      <Field
+        key={`restaurantName-${state.values?.restaurantName ?? ""}`}
+        label="Restaurant name"
+        name="restaurantName"
+        autoComplete="organization"
+        error={state.fieldErrors?.restaurantName?.[0]}
+        defaultValue={state.values?.restaurantName}
+      />
       <Field
         key={`email-${state.values?.email ?? ""}`}
         label="Email"
@@ -100,9 +97,7 @@ export function StaffSignupForm({
         onChange={(event) => setConfirmPassword(event.target.value)}
       />
       <SubmitButton
-        idleLabel={
-          isOwner ? "Create restaurant account" : "Create employee account"
-        }
+        idleLabel="Create restaurant account"
         pending={pending}
         pendingLabel="Creating account…"
       />

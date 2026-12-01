@@ -1,20 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { revalidatePath, requireCustomer, requireRestaurantStaff, update } =
+const { revalidatePath, requireCustomer, requireRestaurantOwner, update } =
   vi.hoisted(() => ({
     revalidatePath: vi.fn(),
     requireCustomer: vi.fn(),
-    requireRestaurantStaff: vi.fn(),
+    requireRestaurantOwner: vi.fn(),
     update: vi.fn(),
   }));
 
 vi.mock("next/cache", () => ({ revalidatePath }));
 vi.mock("@/features/auth/guards", () => ({
   requireCustomer,
-  requireRestaurantStaff,
+  requireRestaurantOwner,
 }));
 
-import { updateCustomerProfile, updateStaffProfile } from "./actions";
+import { updateCustomerProfile, updateOwnerProfile } from "./actions";
 
 function formData(values: Record<string, string>) {
   const data = new FormData();
@@ -54,15 +54,15 @@ describe("profile update actions", () => {
 
   it("updates only the authenticated staff member's profile", async () => {
     const account = authorizedAccount();
-    requireRestaurantStaff.mockResolvedValue(account);
+    requireRestaurantOwner.mockResolvedValue(account);
 
-    await updateStaffProfile(
+    await updateOwnerProfile(
       {},
       formData({ firstName: " Pat ", lastName: " Cook " }),
     );
 
-    expect(requireRestaurantStaff).toHaveBeenCalledOnce();
-    expect(account.supabase.from).toHaveBeenCalledWith("staff_profiles");
+    expect(requireRestaurantOwner).toHaveBeenCalledOnce();
+    expect(account.supabase.from).toHaveBeenCalledWith("owner_profiles");
     expect(update).toHaveBeenCalledWith({
       first_name: "Pat",
       last_name: "Cook",
@@ -85,9 +85,9 @@ describe("profile update actions", () => {
     update.mockReturnValue({
       eq: vi.fn().mockResolvedValue({ error: new Error("policy denied") }),
     });
-    requireRestaurantStaff.mockResolvedValue(account);
+    requireRestaurantOwner.mockResolvedValue(account);
 
-    const state = await updateStaffProfile(
+    const state = await updateOwnerProfile(
       {},
       formData({ firstName: "Pat", lastName: "Cook" }),
     );

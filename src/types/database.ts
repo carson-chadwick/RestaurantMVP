@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5";
+    PostgrestVersion: "14.18";
   };
   public: {
     Tables: {
@@ -36,7 +36,6 @@ export type Database = {
         Row: {
           created_at: string;
           first_name: string;
-          identity_disclosure_acknowledged_at: string;
           last_name: string;
           updated_at: string;
           user_id: string;
@@ -44,7 +43,6 @@ export type Database = {
         Insert: {
           created_at?: string;
           first_name: string;
-          identity_disclosure_acknowledged_at: string;
           last_name: string;
           updated_at?: string;
           user_id: string;
@@ -52,155 +50,71 @@ export type Database = {
         Update: {
           created_at?: string;
           first_name?: string;
-          identity_disclosure_acknowledged_at?: string;
           last_name?: string;
           updated_at?: string;
           user_id?: string;
         };
         Relationships: [];
       };
-      customer_ratings: {
+      owner_profiles: {
         Row: {
-          customer_user_id: string;
-          rated_by_staff_user_id: string;
-          restaurant_id: string;
-          stars: number;
-          submitted_at: string;
-          visit_id: string;
+          created_at: string;
+          first_name: string;
+          last_name: string;
+          updated_at: string;
+          user_id: string;
         };
         Insert: {
-          customer_user_id: string;
-          rated_by_staff_user_id: string;
-          restaurant_id: string;
-          stars: number;
-          submitted_at?: string;
-          visit_id: string;
+          created_at?: string;
+          first_name: string;
+          last_name: string;
+          updated_at?: string;
+          user_id: string;
         };
         Update: {
-          customer_user_id?: string;
-          rated_by_staff_user_id?: string;
-          restaurant_id?: string;
-          stars?: number;
-          submitted_at?: string;
-          visit_id?: string;
+          created_at?: string;
+          first_name?: string;
+          last_name?: string;
+          updated_at?: string;
+          user_id?: string;
         };
-        Relationships: [
-          {
-            foreignKeyName: "customer_ratings_restaurant_id_fkey";
-            columns: ["restaurant_id"];
-            isOneToOne: false;
-            referencedRelation: "restaurants";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "customer_ratings_visit_relationship";
-            columns: ["visit_id", "customer_user_id", "restaurant_id"];
-            isOneToOne: false;
-            referencedRelation: "paid_visits";
-            referencedColumns: ["id", "customer_user_id", "restaurant_id"];
-          },
-        ];
+        Relationships: [];
       };
-      paid_visits: {
+      restaurant_reviews: {
         Row: {
           customer_user_id: string;
           id: string;
-          recorded_at: string;
-          recorded_by_staff_user_id: string;
           restaurant_id: string;
-        };
-        Insert: {
-          customer_user_id: string;
-          id?: string;
-          recorded_at?: string;
-          recorded_by_staff_user_id: string;
-          restaurant_id: string;
-        };
-        Update: {
-          customer_user_id?: string;
-          id?: string;
-          recorded_at?: string;
-          recorded_by_staff_user_id?: string;
-          restaurant_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "paid_visits_restaurant_id_fkey";
-            columns: ["restaurant_id"];
-            isOneToOne: false;
-            referencedRelation: "restaurants";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      restaurant_employees: {
-        Row: {
-          created_at: string;
-          employee_user_id: string;
-          restaurant_id: string;
-        };
-        Insert: {
-          created_at?: string;
-          employee_user_id: string;
-          restaurant_id: string;
-        };
-        Update: {
-          created_at?: string;
-          employee_user_id?: string;
-          restaurant_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "restaurant_employees_restaurant_id_fkey";
-            columns: ["restaurant_id"];
-            isOneToOne: false;
-            referencedRelation: "restaurants";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      restaurant_ratings: {
-        Row: {
-          customer_user_id: string;
           review_text: string | null;
-          restaurant_id: string;
           stars: number;
           submitted_at: string;
           updated_at: string;
-          visit_id: string;
         };
         Insert: {
           customer_user_id: string;
-          review_text?: string | null;
+          id?: string;
           restaurant_id: string;
+          review_text?: string | null;
           stars: number;
           submitted_at?: string;
           updated_at?: string;
-          visit_id: string;
         };
         Update: {
           customer_user_id?: string;
-          review_text?: string | null;
+          id?: string;
           restaurant_id?: string;
+          review_text?: string | null;
           stars?: number;
           submitted_at?: string;
           updated_at?: string;
-          visit_id?: string;
         };
         Relationships: [
           {
-            foreignKeyName: "restaurant_ratings_restaurant_id_fkey";
+            foreignKeyName: "restaurant_reviews_restaurant_id_fkey";
             columns: ["restaurant_id"];
             isOneToOne: false;
             referencedRelation: "restaurants";
             referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "restaurant_ratings_visit_relationship";
-            columns: ["visit_id", "customer_user_id", "restaurant_id"];
-            isOneToOne: false;
-            referencedRelation: "paid_visits";
-            referencedColumns: ["id", "customer_user_id", "restaurant_id"];
           },
         ];
       };
@@ -240,52 +154,26 @@ export type Database = {
         };
         Relationships: [];
       };
-      staff_profiles: {
-        Row: {
-          created_at: string;
-          first_name: string;
-          last_name: string;
-          updated_at: string;
-          user_id: string;
-        };
-        Insert: {
-          created_at?: string;
-          first_name: string;
-          last_name: string;
-          updated_at?: string;
-          user_id: string;
-        };
-        Update: {
-          created_at?: string;
-          first_name?: string;
-          last_name?: string;
-          updated_at?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
-      can_access_restaurant: {
-        Args: { target_restaurant_id: string };
-        Returns: boolean;
-      };
-      can_manage_employee: {
-        Args: { target_user_id: string };
-        Returns: boolean;
-      };
-      current_staff_restaurant_id: { Args: never; Returns: string };
-      get_customer_rating_summary: {
-        Args: never;
-        Returns: {
-          average_rating: number;
-          rating_count: number;
-        }[];
+      delete_restaurant_review: {
+        Args: { target_review_id: string };
+        Returns: string;
       };
       get_customer_contribution_count: { Args: never; Returns: number };
+      get_customer_restaurant_review: {
+        Args: { target_restaurant_id: string };
+        Returns: {
+          review_id: string;
+          review_text: string;
+          stars: number;
+          submitted_at: string;
+          updated_at: string;
+        }[];
+      };
       get_public_restaurant: {
         Args: { target_restaurant_id: string };
         Returns: {
@@ -299,50 +187,31 @@ export type Database = {
           weekly_hours: Json;
         }[];
       };
-      grant_restaurant_employee_access: {
-        Args: { employee_email: string };
-        Returns: undefined;
-      };
       is_valid_weekly_hours: { Args: { value: Json }; Returns: boolean };
-      list_customer_rating_history: {
+      list_customer_reviews: {
         Args: never;
         Returns: {
-          recorded_at: string;
           restaurant_id: string;
           restaurant_name: string;
-          stars: number;
-          submitted_at: string;
-          visit_id: string;
-        }[];
-      };
-      list_customer_restaurant_visits: {
-        Args: never;
-        Returns: {
-          recorded_at: string;
-          restaurant_id: string;
-          restaurant_name: string;
-          review_text: string | null;
+          review_id: string;
+          review_text: string;
           stars: number;
           submitted_at: string;
           updated_at: string;
-          visit_id: string;
         }[];
       };
-      list_customers_for_visit: {
+      list_public_restaurant_reviews: {
         Args: {
           result_limit?: number;
           result_offset?: number;
-          search_first_name?: string;
-          search_last_name?: string;
+          target_restaurant_id: string;
         };
         Returns: {
-          average_rating: number;
-          email: string;
-          first_name: string;
-          last_name: string;
-          rating_count: number;
+          review_text: string;
+          stars: number;
+          submitted_at: string;
           total_count: number;
-          user_id: string;
+          updated_at: string;
         }[];
       };
       list_public_restaurants: {
@@ -363,73 +232,11 @@ export type Database = {
           weekly_hours: Json;
         }[];
       };
-      list_public_restaurant_reviews: {
-        Args: {
-          result_limit?: number;
-          result_offset?: number;
-          target_restaurant_id: string;
-        };
-        Returns: {
-          review_text: string | null;
-          stars: number;
-          submitted_at: string;
-          total_count: number;
-          updated_at: string;
-        }[];
-      };
-      list_restaurant_employees: {
-        Args: never;
-        Returns: {
-          email: string;
-          first_name: string;
-          last_name: string;
-          user_id: string;
-        }[];
-      };
-      list_staff_customer_rating_queue: {
-        Args: { result_limit?: number; result_offset?: number };
-        Returns: {
-          average_rating: number;
-          customer_email: string;
-          customer_first_name: string;
-          customer_last_name: string;
-          customer_user_id: string;
-          rating_count: number;
-          recorded_at: string;
-          total_count: number;
-          visit_id: string;
-        }[];
-      };
-      list_staff_recent_visits: {
-        Args: never;
-        Returns: {
-          customer_email: string;
-          customer_first_name: string;
-          customer_last_name: string;
-          customer_user_id: string;
-          is_rated: boolean;
-          rating_status: string;
-          recorded_at: string;
-          visit_id: string;
-        }[];
-      };
-      record_paid_visit: {
-        Args: { target_customer_user_id: string };
-        Returns: string;
-      };
-      revoke_restaurant_employee_access: {
-        Args: { target_employee_id: string };
-        Returns: undefined;
-      };
-      submit_customer_rating: {
-        Args: { rating_stars: number; target_visit_id: string };
-        Returns: string;
-      };
-      submit_restaurant_rating: {
+      submit_restaurant_review: {
         Args: {
           rating_review_text?: string;
           rating_stars: number;
-          target_visit_id: string;
+          target_restaurant_id: string;
         };
         Returns: string;
       };
@@ -437,17 +244,13 @@ export type Database = {
         Args: {
           rating_review_text?: string;
           rating_stars: number;
-          target_visit_id: string;
+          target_review_id: string;
         };
-        Returns: string;
-      };
-      delete_restaurant_review: {
-        Args: { target_visit_id: string };
         Returns: string;
       };
     };
     Enums: {
-      account_role: "customer" | "restaurant_owner" | "restaurant_employee";
+      account_role: "customer" | "restaurant_owner";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -575,7 +378,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      account_role: ["customer", "restaurant_owner", "restaurant_employee"],
+      account_role: ["customer", "restaurant_owner"],
     },
   },
 } as const;
